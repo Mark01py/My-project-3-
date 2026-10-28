@@ -10539,7 +10539,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   prefabToSpawn: {fileID: 2822517664550098208, guid: 5054a5537d85e5c42953cea07dd6fa3c, type: 3}
-  secondPrefabToSpawn: {fileID: 8406290581946686994, guid: f2e89a7d084eb8e4892571dc203be0b6, type: 3}
+  secondPrefabToSpawn: {fileID: 0}
   thirdPrefabToSpawn: {fileID: 0}
   spawnCount: 7
   spawnRadius: 1
@@ -12363,7 +12363,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   prefabToSpawn: {fileID: 2822517664550098208, guid: 5054a5537d85e5c42953cea07dd6fa3c, type: 3}
-  secondPrefabToSpawn: {fileID: 8406290581946686994, guid: f2e89a7d084eb8e4892571dc203be0b6, type: 3}
+  secondPrefabToSpawn: {fileID: 0}
   thirdPrefabToSpawn: {fileID: 0}
   spawnCount: 7
   spawnRadius: 1
