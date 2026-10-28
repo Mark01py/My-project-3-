@@ -14,6 +14,7 @@ public class PlayerKeys : MonoBehaviour
         if (!keys.Contains(keyName))
         {
             keys.Add(keyName);
+            GameEvents.RaiseItemCollected(keyName);
         }
     }
 
