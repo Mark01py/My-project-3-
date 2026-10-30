@@ -133,14 +133,10 @@ public class PlayerEssenceController : MonoBehaviour
             return;
         }
 
-        // toca a animação de beber, a do vape e o som
+        // toca a animação de beber e o som
         PlayDrink();
-        if (animator != null)
-        {
-            animator.Play("Vape");
-            if (audioController != null)
-                audioController.TocarEfeito(AudioController.SOM_VAPE);
-        }
+        if (audioController != null)
+            audioController.TocarEfeito(AudioController.SOM_VAPE);
 
         // usa essência de velocidade
         if (currentEssence == EssenceType.Speed)
@@ -188,14 +184,10 @@ public class PlayerEssenceController : MonoBehaviour
             return;
         }
 
-        // toca a animação de beber, a do vape e o som
+        // toca a animação de beber e o som
         PlayDrink();
-        if (animator != null)
-        {
-            animator.Play("Vape");
-            if (audioController != null)
-                audioController.TocarEfeito(AudioController.SOM_VAPE);
-        }
+        if (audioController != null)
+            audioController.TocarEfeito(AudioController.SOM_VAPE);
 
         // cura o player
         playerHealth.Heal(healAmount);
