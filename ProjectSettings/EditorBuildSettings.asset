@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Splash.unity
+    guid: b6429c097d642d940a7cddab6476553e
+  - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: 0008767156f9c9d4387277f18b4ef19c
   - enabled: 1

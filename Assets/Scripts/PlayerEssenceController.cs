@@ -71,9 +71,26 @@ public class PlayerEssenceController : MonoBehaviour
     // Referência ao AudioController
     private AudioController audioController;
 
+    // animator humanoide do Skatista (parametro Drink)
+    private Animator skatistaAnimator;
+
     void Start()
     {
         audioController = FindFirstObjectByType<AudioController>();
+
+        foreach (var a in GetComponentsInChildren<Animator>())
+            if (a.isHuman) { skatistaAnimator = a; break; }
+    }
+
+    // animacao de beber do personagem ao usar a essencia
+    void PlayDrink()
+    {
+        if (skatistaAnimator != null)
+            skatistaAnimator.SetTrigger("Drink");
+
+        // usar a essencia tambem faz barulho
+        var noise = GetComponent<PlayerNoise>();
+        if (noise != null) noise.MakeNoise(noise.essenceNoise);
     }
 
     // executa a cada frame
@@ -120,13 +137,10 @@ public class PlayerEssenceController : MonoBehaviour
             return;
         }
 
-        // toca a animação do vape e o som
-        if (animator != null)
-        {
-            animator.Play("Vape");
-            if (audioController != null)
-                audioController.TocarEfeito(AudioController.SOM_VAPE);
-        }
+        // toca a animação de beber e o som
+        PlayDrink();
+        if (audioController != null)
+            audioController.TocarEfeito(AudioController.SOM_VAPE);
 
         // usa essência de velocidade
         if (currentEssence == EssenceType.Speed)
@@ -174,13 +188,10 @@ public class PlayerEssenceController : MonoBehaviour
             return;
         }
 
-        // toca animação do vape e o som
-        if (animator != null)
-        {
-            animator.Play("Vape");
-            if (audioController != null)
-                audioController.TocarEfeito(AudioController.SOM_VAPE);
-        }
+        // toca a animação de beber e o som
+        PlayDrink();
+        if (audioController != null)
+            audioController.TocarEfeito(AudioController.SOM_VAPE);
 
         // cura o player
         playerHealth.Heal(healAmount);

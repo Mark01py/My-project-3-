@@ -16,8 +16,14 @@ public class PlayerAttack : MonoBehaviour
     // referência da garrafa
     public Garrafa garrafa;
 
+    // animator do skatista (parâmetro Attack)
+    private Animator animator;
+
     void Start()
     {
+        foreach (var a in GetComponentsInChildren<Animator>())
+            if (a.isHuman) { animator = a; break; }
+
         // se não arrastar a garrafa no Inspector,
         // tenta procurar automaticamente nos filhos do Player
         if (garrafa == null)
@@ -56,6 +62,13 @@ public class PlayerAttack : MonoBehaviour
 
             // chama ataque da garrafa
             garrafa.Attack();
+
+            // golpe e barulho alto
+            var noise = GetComponent<PlayerNoise>();
+            if (noise != null) noise.MakeNoise(noise.attackNoise);
+
+            if (animator != null)
+                animator.SetTrigger("Attack");
         }
     }
 }

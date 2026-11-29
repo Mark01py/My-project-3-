@@ -17,7 +17,9 @@ public class Garrafa : MonoBehaviour
 
     public void Attack()
     {
-        animator.Play("Ataque");
+        // a animacao de ataque agora vem do Animator do Skatista; a da garrafa so toca se existir
+        if (animator != null && animator.enabled && animator.runtimeAnimatorController != null)
+            animator.Play("Ataque");
         if (audioController != null)
             audioController.TocarEfeito(AudioController.SOM_ESTOCADA);
 
@@ -29,6 +31,23 @@ public class Garrafa : MonoBehaviour
     {
         // Se já acertou alguém neste ataque, ignora
         if (alreadyHit) return;
+
+        // barreira de Fixed Joints: o golpe empurra os blocos e pode romper as juntas
+        BreakableBarrier barrier = collision.GetComponentInParent<BreakableBarrier>();
+        if (barrier != null)
+        {
+            barrier.Hit(transform.position);
+            alreadyHit = true;
+            return;
+        }
+
+        Destructible destructible = collision.GetComponentInParent<Destructible>();
+        if (destructible != null)
+        {
+            destructible.TakeDamage(damage);
+            alreadyHit = true;
+            return;
+        }
 
         EnemyStatus enemy = collision.GetComponent<EnemyStatus>();
         if (enemy != null)

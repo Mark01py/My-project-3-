@@ -11,6 +11,9 @@ public class Spawner : MonoBehaviour
     [SerializeField] private int spawnCount = 10;
     [SerializeField] private float spawnRadius = 5f;
 
+    [Header("Patrulha")]
+    [SerializeField] private Transform[] patrolPoints;
+
     void Start()
     {
         if (prefabToSpawn == null && secondPrefabToSpawn == null && thirdPrefabToSpawn == null)
@@ -31,7 +34,14 @@ public class Spawner : MonoBehaviour
             Vector3 randomOffset = Random.insideUnitSphere * spawnRadius;
             randomOffset.y = 0f;
             Vector3 spawnPosition = transform.position + randomOffset;
-            Instantiate(prefabToInstantiate, spawnPosition, Quaternion.identity);
+            GameObject spawned = Instantiate(prefabToInstantiate, spawnPosition, Quaternion.identity);
+
+            // rota de patrulha do spawner: os zumbis andam entre esses pontos (PatrolPoint_A, B, C, D)
+            if (patrolPoints != null && patrolPoints.Length > 0)
+            {
+                EnemyMovement movement = spawned.GetComponent<EnemyMovement>();
+                if (movement != null) movement.patrolPoints = patrolPoints;
+            }
         }
     }
 
