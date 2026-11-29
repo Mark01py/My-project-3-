@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1817274449932279936}
   - component: {fileID: 3223105520321932272}
   - component: {fileID: 507528651123783071}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PortaHinge
   m_TagString: Untagged
   m_Icon: {fileID: 0}

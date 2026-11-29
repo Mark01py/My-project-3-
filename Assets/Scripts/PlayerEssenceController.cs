@@ -87,6 +87,10 @@ public class PlayerEssenceController : MonoBehaviour
     {
         if (skatistaAnimator != null)
             skatistaAnimator.SetTrigger("Drink");
+
+        // usar a essencia tambem faz barulho
+        var noise = GetComponent<PlayerNoise>();
+        if (noise != null) noise.MakeNoise(noise.essenceNoise);
     }
 
     // executa a cada frame

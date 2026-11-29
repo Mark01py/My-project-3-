@@ -32,6 +32,15 @@ public class Garrafa : MonoBehaviour
         // Se já acertou alguém neste ataque, ignora
         if (alreadyHit) return;
 
+        // barreira de Fixed Joints: o golpe empurra os blocos e pode romper as juntas
+        BreakableBarrier barrier = collision.GetComponentInParent<BreakableBarrier>();
+        if (barrier != null)
+        {
+            barrier.Hit(transform.position);
+            alreadyHit = true;
+            return;
+        }
+
         Destructible destructible = collision.GetComponentInParent<Destructible>();
         if (destructible != null)
         {

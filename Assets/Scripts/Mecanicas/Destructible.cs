@@ -32,18 +32,13 @@ public class Destructible : MonoBehaviour
 
         for (int i = 0; i < fragments; i++)
         {
-            var piece = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            piece.transform.position = origin + new Vector3(
-                Random.Range(-spread.x, spread.x),
-                Random.Range(-spread.y, spread.y),
-                Random.Range(-spread.z, spread.z));
-            piece.transform.rotation = Random.rotation;
-            piece.transform.localScale = Vector3.one * fragmentSize * Random.Range(0.6f, 1.2f);
-            if (material != null) piece.GetComponent<Renderer>().sharedMaterial = material;
-
-            var body = piece.AddComponent<Rigidbody>();
+            var body = FragmentPool.Rent(
+                material,
+                origin + new Vector3(Random.Range(-spread.x, spread.x), Random.Range(-spread.y, spread.y), Random.Range(-spread.z, spread.z)),
+                Random.rotation,
+                Vector3.one * fragmentSize * Random.Range(0.6f, 1.2f),
+                fragmentLifetime);
             body.AddExplosionForce(explosionForce, origin, explosionRadius, 0.3f, ForceMode.Impulse);
-            Destroy(piece, fragmentLifetime);
         }
 
         Destroy(gameObject);

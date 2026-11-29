@@ -8,6 +8,7 @@ public class PlayerInteractor : MonoBehaviour
     public float radius = 2.2f;
     [Range(-1f, 1f)] public float minFacing = 0.1f;
     public LayerMask obstacleMask = ~0;
+    public LayerMask interactableMask = ~0;
 
     public string CurrentPrompt { get; private set; } = "";
 
@@ -32,7 +33,8 @@ public class PlayerInteractor : MonoBehaviour
         current = null;
         CurrentPrompt = "";
 
-        int count = Physics.OverlapSphereNonAlloc(transform.position, radius, buffer, ~0, QueryTriggerInteraction.Ignore);
+        // LayerMask: so procura objetos da layer Interactable (portas, elevadores...), ignorando o resto do cenario
+        int count = Physics.OverlapSphereNonAlloc(transform.position, radius, buffer, interactableMask, QueryTriggerInteraction.Ignore);
         float best = float.MaxValue;
 
         for (int i = 0; i < count; i++)

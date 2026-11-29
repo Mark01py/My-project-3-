@@ -63,6 +63,10 @@ public class PlayerAttack : MonoBehaviour
             // chama ataque da garrafa
             garrafa.Attack();
 
+            // golpe e barulho alto
+            var noise = GetComponent<PlayerNoise>();
+            if (noise != null) noise.MakeNoise(noise.attackNoise);
+
             if (animator != null)
                 animator.SetTrigger("Attack");
         }
