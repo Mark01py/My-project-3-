@@ -3325,7 +3325,7 @@ GameObject:
   - component: {fileID: 2050663566}
   - component: {fileID: 2050663565}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Mercado Zombie
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
