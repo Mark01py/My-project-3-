@@ -7,24 +7,36 @@ public class EnemyStatus : MonoBehaviour
     [Header("Áudio")]
     public int somMorteIndex = 5; // padrão: zumbi lento (índice 5)
     private AudioController audioController;
+    private EnemyBrain brain;
+    private bool dead = false;
 
     void Start()
     {
         audioController = FindFirstObjectByType<AudioController>();
+        brain = GetComponent<EnemyBrain>();
     }
 
     public void GetHit(float damage)
     {
+        if (dead) return;
+
         life -= damage;
         Debug.Log("Vida do inimigo: " + life);
 
         if (life <= 0)
         {
+            dead = true;
+
             if (audioController != null)
                 audioController.TocarEfeito(somMorteIndex);
 
-            // Destrói o inimigo
-            Destroy(gameObject);
+            // com IA, o inimigo entra no estado Dead; sem IA, é destruído direto
+            if (brain != null) brain.Die();
+            else Destroy(gameObject);
+        }
+        else if (brain != null)
+        {
+            brain.OnHurt();
         }
     }
 }

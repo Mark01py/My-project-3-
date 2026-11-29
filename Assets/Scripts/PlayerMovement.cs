@@ -10,10 +10,14 @@ public class PlayerMovement : MonoBehaviour
     public float stepInterval = 0.5f;
     private float stepTimer = 0f;
     private AudioController audioController;
+    private Animator animator;
 
     void Start()
     {
         audioController = Object.FindFirstObjectByType<AudioController>();
+        // o animator do Skatista e o humanoide; garrafa e vape tambem tem Animator proprio
+        foreach (var a in GetComponentsInChildren<Animator>())
+            if (a.isHuman) { animator = a; break; }
     }
 
     void Update()
@@ -51,6 +55,9 @@ public class PlayerMovement : MonoBehaviour
             Quaternion targetRotation = Quaternion.LookRotation(direction);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
         }
+
+        if (animator != null)
+            animator.SetBool("IsMoving", moving);
 
         // Controle de passos
         if (moving)
