@@ -24,6 +24,10 @@ public class VictoryMenu : MonoBehaviour
 
         // deixa o mouse visível
         Cursor.visible = true;
+
+        // som de vitória (o AudioController da cena para a música do jogo e toca o efeito)
+        var audio = FindFirstObjectByType<AudioController>();
+        if (audio != null) audio.TocarEfeito(AudioController.SOM_VITORIA);
     }
 
     // chamado pelo botão "Jogar novamente"
