@@ -6,7 +6,7 @@
 **Mercado Zombie**
 
 ## Frase de impacto (tagline)
-Uma garrafa quebrada, alguns tragos de vape e um mercado inteiro tomado por zumbis.
+Skate, vape, sobreviva! Uma garrafa quebrada e um mercado inteiro tomado por zumbis.
 
 ## Informações (campos do Itch.io)
 | Campo | Valor |
@@ -21,7 +21,7 @@ Uma garrafa quebrada, alguns tragos de vape e um mercado inteiro tomado por zumb
 | Average session | 15 a 30 minutos |
 | Languages | Português (Brasil) |
 | Inputs | Keyboard, Mouse |
-| Capa (cover image) | `capa_630x500.png` (630x500) |
+| Capa (cover image) | `capa_630x500.png` (630x500, recorte do pôster `capa_poster.png`) |
 
 ## Descrição
 Em uma sexta-feira como todas as outras em BH, um jovem de 19 anos sai de casa para tomar um copão e pitar um vape no Mercado Novo.
