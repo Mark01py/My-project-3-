@@ -23,7 +23,7 @@ public class InGameController : MonoBehaviour
     void Update()
     {
         // aperta ESC para pausar/despausar
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             Pause();
         }

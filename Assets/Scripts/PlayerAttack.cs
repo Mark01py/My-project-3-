@@ -59,35 +59,35 @@ public class PlayerAttack : MonoBehaviour
         if (swingPending && Time.time >= swingTimeout)
             OnAttackHit();
 
-        // se apertar o botão esquerdo do mouse e puder atacar (usa o novo Input System)
-        bool attackPressed = false;
+        // se apertar o botão esquerdo do mouse (usa o novo Input System)
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+            TryAttack();
+    }
 
-        if (Mouse.current != null)
+    // tenta atacar (respeita o cooldown); usado pelo clique e por testes automatizados
+    public bool TryAttack()
+    {
+        if (!canAttack) return false;
+
+        // bloqueia novo ataque
+        canAttack = false;
+
+        // golpe e barulho alto
+        var noise = GetComponent<PlayerNoise>();
+        if (noise != null) noise.MakeNoise(noise.attackNoise);
+
+        if (animator != null)
         {
-            attackPressed = Mouse.current.leftButton.wasPressedThisFrame;
+            // a animação começa agora; o golpe acontece no evento
+            animator.SetTrigger("Attack");
+            swingPending = true;
+            swingTimeout = Time.time + eventTimeout;
         }
-
-        if (attackPressed && canAttack)
+        else
         {
-            // bloqueia novo ataque
-            canAttack = false;
-
-            // golpe e barulho alto
-            var noise = GetComponent<PlayerNoise>();
-            if (noise != null) noise.MakeNoise(noise.attackNoise);
-
-            if (animator != null)
-            {
-                // a animação começa agora; o golpe acontece no evento
-                animator.SetTrigger("Attack");
-                swingPending = true;
-                swingTimeout = Time.time + eventTimeout;
-            }
-            else
-            {
-                OnAttackHit();
-            }
+            OnAttackHit();
         }
+        return true;
     }
 
     // chamado pelo Animation Event do clipe de ataque
