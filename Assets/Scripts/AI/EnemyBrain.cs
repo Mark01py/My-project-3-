@@ -125,6 +125,10 @@ public class EnemyBrain : MonoBehaviour
 
         currentState = newState;
 
+        // em alerta (ritmo de perseguicao na Blend Tree) so perseguindo, atacando, procurando ou ferido
+        if (enemyAnimator != null)
+            enemyAnimator.SetAlert(newState == Chase || newState == Attack || newState == Search || newState == Hurt);
+
         currentState?.Enter();
     }
 
@@ -244,8 +248,12 @@ public class EnemyBrain : MonoBehaviour
     }
 
     // Animation Event do clipe de ataque: o punho chegou ao ponto do golpe
+    // contador de Animation Events recebidos (estatistica para testes)
+    public static int AnimHitEvents;
+
     public void OnAnimHit()
     {
+        AnimHitEvents++;
         if (IsDead || hitDealt) return;
         hitDealt = true;
         DealDamage();
