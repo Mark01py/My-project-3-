@@ -12,9 +12,9 @@ Skate, vape, sobreviva! Uma garrafa quebrada e um mercado inteiro tomado por zum
 | Campo | Valor |
 | --- | --- |
 | Kind of project | Downloadable (Windows) |
-| Genre | Action |
-| Tags | zombie, survival, 3d, isometric, action, unity, low-poly, horde, fans |
-| Classification | [Everyone 10+ / Teen - violência de fantasia, definir pelo grupo] |
+| Genre | Survival |
+| Tags | survival, arcade, zombie, 3d, isometric, action, horde, unity, low-poly, fans |
+| Classification | 16+ (violência de fantasia contra zumbis e referência a cigarro eletrônico; classificação indicativa 16 anos) |
 | Pricing | No payment / free |
 | Platforms | Windows |
 | Made with | Unity |
