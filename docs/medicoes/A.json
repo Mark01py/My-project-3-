@@ -1,0 +1,6 @@
+{ "modo": "A", "occlusion": false, "gpu": "AMD Radeon RX 6600", "pontos": [
+  { "ponto": 0, "renderersVisiveis": 135, "renderersTotal": 186, "batches": 208, "drawCalls": 256, "setPass": 63, "triangulos": 839290, "vertices": 687595, "shadowCasters": 241, "skinnedVisiveis": 15, "mainThreadMs": 3.57, "fps": 275.1 },
+  { "ponto": 1, "renderersVisiveis": 104, "renderersTotal": 186, "batches": 202, "drawCalls": 238, "setPass": 60, "triangulos": 1045355, "vertices": 899542, "shadowCasters": 225, "skinnedVisiveis": 15, "mainThreadMs": 3.53, "fps": 279.6 },
+  { "ponto": 2, "renderersVisiveis": 4, "renderersTotal": 186, "batches": 117, "drawCalls": 117, "setPass": 58, "triangulos": 319313, "vertices": 364065, "shadowCasters": 39, "skinnedVisiveis": 14, "mainThreadMs": 3.21, "fps": 306.5 },
+  { "ponto": 3, "renderersVisiveis": 3, "renderersTotal": 186, "batches": 64, "drawCalls": 64, "setPass": 52, "triangulos": 36275, "vertices": 52049, "shadowCasters": 12, "skinnedVisiveis": 1, "mainThreadMs": 3.06, "fps": 321.6 }
+] }
