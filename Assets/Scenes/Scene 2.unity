@@ -4051,6 +4051,56 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 280105ed93d1dac4c9e3139bcce380a9, type: 3}
   m_PrefabInstance: {fileID: 485498639}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &497338451
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 497338453}
+  - component: {fileID: 497338452}
+  m_Layer: 0
+  m_Name: Dificuldade
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &497338452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497338451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27edd613c842b4343a72c6ca386bfc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DifficultyScaler
+  damageBudget: 40
+  minDamage: 4
+  fastSpeed: 5
+  fastMultiplier: 0.8
+  slowSpeed: 2.5
+  slowMultiplier: 1.5
+--- !u!4 &497338453
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497338451}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &500273102
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12007,7 +12057,7 @@ MonoBehaviour:
   maxDeaths: 3
   defeatSceneName: DefeatScene
   respawnPoint: {fileID: 393788457}
-  invincibilityDuration: 0.5
+  invincibilityDuration: 1
 --- !u!114 &1382031647
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19826,3 +19876,4 @@ SceneRoots:
   - {fileID: 465397845}
   - {fileID: 784664748}
   - {fileID: 1493743993}
+  - {fileID: 497338453}
