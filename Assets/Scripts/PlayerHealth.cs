@@ -53,6 +53,9 @@ public class PlayerHealth : MonoBehaviour
         // reduz a vida
         currentHealth -= damage;
 
+        // feedback visual (flash vermelho na tela)
+        GameEvents.RaisePlayerDamaged(damage);
+
         Debug.Log("Player tomou dano. Vida atual: " + currentHealth);
 
         // se a vida acabou, morre

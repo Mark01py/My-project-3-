@@ -23,6 +23,9 @@ public class EnemyStatus : MonoBehaviour
         life -= damage;
         Debug.Log("Vida do inimigo: " + life);
 
+        // particulas de impacto (pool): maiores na morte
+        Efeitos.Impacto(transform.position + Vector3.up * 2f, life <= 0 ? 2f : 1f);
+
         if (life <= 0)
         {
             dead = true;

@@ -17,6 +17,7 @@ public class KeyItem : MonoBehaviour
             other.GetComponent<PlayerKeys>().CollectKey(keyName);
             if (audioController != null)
                 audioController.TocarEfeito(AudioController.SOM_CHAVE);
+            Efeitos.Coleta(transform.position);
             Destroy(gameObject);
         }
     }

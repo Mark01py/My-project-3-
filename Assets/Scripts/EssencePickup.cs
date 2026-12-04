@@ -42,6 +42,7 @@ public class EssencePickup : MonoBehaviour
         // se coletou, some e reaparece depois
         if (collected)
         {
+            Efeitos.Coleta(transform.position);
             StartCoroutine(RespawnEssence());
         }
     }

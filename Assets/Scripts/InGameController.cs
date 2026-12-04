@@ -52,6 +52,15 @@ public class InGameController : MonoBehaviour
         }
     }
 
+    // reinicia a fase atual
+    public void Restart()
+    {
+        Time.timeScale = 1;
+        isPaused = false;
+
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
     // volta para o menu principal
     public void MainMenu()
     {
