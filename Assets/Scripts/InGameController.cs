@@ -58,7 +58,7 @@ public class InGameController : MonoBehaviour
         Time.timeScale = 1;
         isPaused = false;
 
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        ScreenFader.Carregar(SceneManager.GetActiveScene().name);
     }
 
     // volta para o menu principal
@@ -67,6 +67,6 @@ public class InGameController : MonoBehaviour
         Time.timeScale = 1;
         isPaused = false;
 
-        SceneManager.LoadScene("MainMenu");
+        ScreenFader.Carregar("MainMenu");
     }
 }

@@ -16,7 +16,7 @@ public class MainMenu : MonoBehaviour
     // inicia o jogo
     public void StartGame()
     {
-        SceneManager.LoadScene("Scene 1");
+        ScreenFader.Carregar("Scene 1");
     }
 
     public void MostrarControles()

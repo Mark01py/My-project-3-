@@ -30,13 +30,13 @@ public class VictoryMenu : MonoBehaviour
     public void PlayAgain()
     {
         // carrega a fase novamente
-        SceneManager.LoadScene("Scene 1");
+        ScreenFader.Carregar("Scene 1");
     }
 
     // chamado pelo botão "Voltar ao menu"
     public void BackToMenu()
     {
         // carrega o menu principal
-        SceneManager.LoadScene(mainMenuScene);
+        ScreenFader.Carregar(mainMenuScene);
     }
 }

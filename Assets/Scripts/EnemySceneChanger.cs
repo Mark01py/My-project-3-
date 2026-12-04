@@ -48,6 +48,6 @@ public class EnemySceneChanger : MonoBehaviour
         }
 
         Debug.Log("Todos os inimigos foram derrotados. Carregando a próxima cena: " + nextSceneName);
-        SceneManager.LoadScene(nextSceneName);
+        ScreenFader.Carregar(nextSceneName);
     }
 }
