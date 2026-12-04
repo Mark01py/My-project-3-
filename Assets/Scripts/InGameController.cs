@@ -23,7 +23,7 @@ public class InGameController : MonoBehaviour
     void Update()
     {
         // aperta ESC para pausar/despausar
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             Pause();
         }
@@ -52,12 +52,21 @@ public class InGameController : MonoBehaviour
         }
     }
 
+    // reinicia a fase atual
+    public void Restart()
+    {
+        Time.timeScale = 1;
+        isPaused = false;
+
+        ScreenFader.Carregar(SceneManager.GetActiveScene().name);
+    }
+
     // volta para o menu principal
     public void MainMenu()
     {
         Time.timeScale = 1;
         isPaused = false;
 
-        SceneManager.LoadScene("MainMenu");
+        ScreenFader.Carregar("MainMenu");
     }
 }

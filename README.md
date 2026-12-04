@@ -45,10 +45,17 @@ A dificuldade aumenta a cada fase: mais zumbis e tipos mais rápidos (verde, ama
 - Estados: Idle, Patrol (entre `PatrolPoint_A..D`), Wander, Investigate, Chase, Attack, Search, Hurt, Dead, Return.
 - Percepção: distância + ângulo de visão + `Linecast` até o jogador (parede bloqueia). Barulhos (`PlayerNoise`) e
   alertas de aliados (`EnemyCommunication`) levam ao estado Investigate.
-- Movimento separado da lógica: `EnemyMovement` (NavMeshAgent); animação separada: `EnemyAnimator` (Blend Tree 1D de Speed,
+- Movimento separado da lógica: `EnemyMovement` (NavMeshAgent); animação separada: `EnemyAnimator` (Blend Tree 2D Speed x Alert,
   triggers Attack/Hurt e Animation Event no momento do golpe).
 - Na morte o zumbi vira ragdoll (Character Joints).
 
 ## Abrir o projeto
 
 Unity **6000.3.11f1**. Abra a pasta do repositório no Unity Hub e a cena `Assets/Scenes/Splash.unity`.
+
+## Documentação da entrega (Etapa 3)
+
+- `docs/GDD_MercadoZombie.pdf` - GDD final, com a seção de otimização (medições do Profiler antes e depois), lista de assets e integrantes.
+- `docs/medicoes/` - dados brutos das medições (`A`/`AN` = antes, `C`/`CN` = depois; sufixo `N` = sem zumbis).
+- `docs/itch/` - capturas de tela, capa 630x500 e `PAGINA_ITCHIO.md` (texto, tags e créditos da página do Itch.io).
+- Medições: menu de scripts `MedicaoRun.Rodar` com o argumento `-medir A|AN|C|CN` (usa `ProfilerRecorder`).

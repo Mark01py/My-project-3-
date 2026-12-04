@@ -34,7 +34,7 @@ public class DefeatMenu : MonoBehaviour
         // carrega a fase onde o jogador perdeu (verifica se a cena está disponível)
         if (Application.CanStreamedLevelBeLoaded(lastScene))
         {
-            SceneManager.LoadScene(lastScene);
+            ScreenFader.Carregar(lastScene);
         }
         else
         {
@@ -48,7 +48,7 @@ public class DefeatMenu : MonoBehaviour
         // volta para o menu principal
         if (Application.CanStreamedLevelBeLoaded(mainMenuScene))
         {
-            SceneManager.LoadScene(mainMenuScene);
+            ScreenFader.Carregar(mainMenuScene);
         }
         else
         {

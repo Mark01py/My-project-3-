@@ -8,6 +8,9 @@ public static class GameEvents
     public static event Action<string> ItemCollected;
     public static event Action<Transform> CheckpointReached;
     public static event Action EnemyKilled;
+    public static event Action<float> PlayerDamaged;
+
+    public static void RaisePlayerDamaged(float damage) => PlayerDamaged?.Invoke(damage);
 
     public static void RaiseItemCollected(string itemId) => ItemCollected?.Invoke(itemId);
     public static void RaiseCheckpointReached(Transform point) => CheckpointReached?.Invoke(point);

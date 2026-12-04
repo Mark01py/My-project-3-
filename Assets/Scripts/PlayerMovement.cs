@@ -53,6 +53,11 @@ public class PlayerMovement : MonoBehaviour
             animator.SetBool("IsMoving", moving);
             // Blend Tree 1D de locomocao: 0 = Idle, 1 = Walk, com transicao suave (dampTime 0.1 s)
             animator.SetFloat("Speed", moving ? 1f : 0f, 0.1f, Time.deltaTime);
+
+            // Blend Tree 2D: velocidade relativa ao corpo (X = lateral, Y = frente), de -1 a 1
+            Vector3 local = transform.InverseTransformDirection(inputDirection);
+            animator.SetFloat("MoveX", local.x, 0.1f, Time.deltaTime);
+            animator.SetFloat("MoveY", local.z, 0.1f, Time.deltaTime);
         }
 
         // Controle de passos

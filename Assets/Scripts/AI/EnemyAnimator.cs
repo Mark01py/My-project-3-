@@ -1,14 +1,15 @@
+using System.Collections;
 using UnityEngine;
 
-// Liga a IA ao Animator: atualiza parametros (Speed, Alert) e dispara os eventos de animacao (Attack, Hurt, Dead).
-// Parametros que o controller nao tem sao ignorados, sem avisos no Console.
+// Liga a IA ao Animator: atualiza os parametros da Blend Tree 2D de locomocao (Speed e Alert) e dispara os
+// eventos de animacao (Attack, Hurt, Dead). Parametros que o controller nao tem sao ignorados, sem avisos.
+//  - Speed: velocidade real do NavMeshAgent (0 = parado)
+//  - Alert: 0 = calmo (patrulha), 1 = em alerta (perseguindo). Muda o ritmo da caminhada na Blend Tree.
+// Sem clipe de dano no controller, o inimigo faz um "tranco" por codigo (Flinch) ao levar dano.
 public class EnemyAnimator : MonoBehaviour
 {
     public Animator animator;
     public string speedParameter = "Speed";
-
-    [Tooltip("Velocidade (mundo) em que a animacao de andar tem o ritmo original")]
-    public float walkReferenceSpeed = 2f;
 
     private static readonly int AlertHash = Animator.StringToHash("Alert");
     private static readonly int AttackHash = Animator.StringToHash("Attack");
@@ -16,6 +17,8 @@ public class EnemyAnimator : MonoBehaviour
     private static readonly int DeadHash = Animator.StringToHash("Dead");
     private int speedHash;
     private bool hasSpeed, hasAlert, hasAttack, hasHurt, hasDead;
+    private float alertTarget, alertValue;
+    private Coroutine flinch;
 
     void Awake()
     {
@@ -37,20 +40,25 @@ public class EnemyAnimator : MonoBehaviour
         }
     }
 
+    // chamado todo frame pelo EnemyBrain
     public void SetSpeed(float speed)
     {
-        if (animator == null || !hasSpeed || !animator.enabled)
+        if (animator == null || !animator.enabled)
             return;
 
-        // transicao suave entre Idle e Walk (Blend Tree 1D) e passo proporcional a velocidade real
-        animator.SetFloat(speedHash, speed, 0.1f, Time.deltaTime);
-        animator.speed = Mathf.Clamp(speed / walkReferenceSpeed, 1f, 3f);
+        if (hasSpeed)
+            animator.SetFloat(speedHash, speed, 0.1f, Time.deltaTime); // transicao suave
+
+        if (hasAlert)
+        {
+            alertValue = Mathf.MoveTowards(alertValue, alertTarget, 5f * Time.deltaTime);
+            animator.SetFloat(AlertHash, alertValue);
+        }
     }
 
     public void SetAlert(bool alert)
     {
-        if (animator != null && hasAlert)
-            animator.SetBool(AlertHash, alert);
+        alertTarget = alert ? 1f : 0f;
     }
 
     public void PlayAttack()
@@ -61,13 +69,32 @@ public class EnemyAnimator : MonoBehaviour
 
     public void PlayHurt()
     {
-        if (animator != null && hasHurt)
-            animator.SetTrigger(HurtHash);
+        if (animator == null) return;
+
+        if (hasHurt) animator.SetTrigger(HurtHash);
+        else
+        {
+            if (flinch != null) StopCoroutine(flinch);
+            flinch = StartCoroutine(Flinch());
+        }
     }
 
     public void SetDead(bool dead)
     {
         if (animator != null && hasDead)
             animator.SetBool(DeadHash, dead);
+    }
+
+    // tranco: o corpo se inclina para tras e volta, como reacao ao golpe
+    IEnumerator Flinch()
+    {
+        Transform model = animator.transform;
+        const float duracao = 0.28f;
+        for (float t = 0f; t < duracao; t += Time.deltaTime)
+        {
+            model.localRotation = Quaternion.Euler(-16f * Mathf.Sin(Mathf.PI * t / duracao), 0f, 0f);
+            yield return null;
+        }
+        model.localRotation = Quaternion.identity;
     }
 }

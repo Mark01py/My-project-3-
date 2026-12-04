@@ -1,11 +1,16 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// controla o ataque do player (compatível com o novo Input System)
+// controla o ataque do player (compatível com o novo Input System).
+// O clique dispara a animação; o golpe (som e dano da garrafa) acontece no Animation Event do clipe,
+// no instante em que a garrafa chega ao ponto mais avançado (SkatistaAnimationEvents -> OnAttackHit).
 public class PlayerAttack : MonoBehaviour
 {
     // tempo entre um ataque e outro
     public float cooldown = 2f;
+
+    // se o Animation Event nao chegar nesse tempo, o golpe acontece mesmo assim
+    public float eventTimeout = 0.8f;
 
     // contador interno do cooldown
     private float timer = 0f;
@@ -18,6 +23,9 @@ public class PlayerAttack : MonoBehaviour
 
     // animator do skatista (parâmetro Attack)
     private Animator animator;
+
+    private bool swingPending;
+    private float swingTimeout;
 
     void Start()
     {
@@ -47,28 +55,45 @@ public class PlayerAttack : MonoBehaviour
             }
         }
 
-        // se apertar o botão esquerdo do mouse e puder atacar (usa o novo Input System)
-        bool attackPressed = false;
+        // seguranca: o golpe sai mesmo se o Animation Event nao for entregue
+        if (swingPending && Time.time >= swingTimeout)
+            OnAttackHit();
 
-        if (Mouse.current != null)
+        // se apertar o botão esquerdo do mouse (usa o novo Input System)
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+            TryAttack();
+    }
+
+    // tenta atacar (respeita o cooldown); usado pelo clique e por testes automatizados
+    public bool TryAttack()
+    {
+        if (!canAttack) return false;
+
+        // bloqueia novo ataque
+        canAttack = false;
+
+        // golpe e barulho alto
+        var noise = GetComponent<PlayerNoise>();
+        if (noise != null) noise.MakeNoise(noise.attackNoise);
+
+        if (animator != null)
         {
-            attackPressed = Mouse.current.leftButton.wasPressedThisFrame;
+            // a animação começa agora; o golpe acontece no evento
+            animator.SetTrigger("Attack");
+            swingPending = true;
+            swingTimeout = Time.time + eventTimeout;
         }
-
-        if (attackPressed && canAttack)
+        else
         {
-            // bloqueia novo ataque
-            canAttack = false;
-
-            // chama ataque da garrafa
-            garrafa.Attack();
-
-            // golpe e barulho alto
-            var noise = GetComponent<PlayerNoise>();
-            if (noise != null) noise.MakeNoise(noise.attackNoise);
-
-            if (animator != null)
-                animator.SetTrigger("Attack");
+            OnAttackHit();
         }
+        return true;
+    }
+
+    // chamado pelo Animation Event do clipe de ataque
+    public void OnAttackHit()
+    {
+        swingPending = false;
+        if (garrafa != null) garrafa.Attack();
     }
 }

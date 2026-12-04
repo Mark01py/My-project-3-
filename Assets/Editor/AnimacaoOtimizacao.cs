@@ -114,7 +114,7 @@ public static class AnimacaoOtimizacao
         foreach (var c in clips)
         {
             c.loopTime = false;
-            c.events = new[] { new AnimationEvent { functionName = "AnimHit", time = tempo } };
+            c.events = new[] { new AnimationEvent { functionName = "AnimHit", time = tempo / Clip(ZumbiAttack).length } }; // tempo normalizado
         }
         importer.clipAnimations = clips;
         importer.SaveAndReimport();

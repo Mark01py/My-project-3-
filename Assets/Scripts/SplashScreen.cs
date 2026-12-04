@@ -36,7 +36,7 @@ public class SplashScreen : MonoBehaviour
         float t = 0f;
         while (t < hold && !skip) { t += Time.deltaTime; yield return null; }
         yield return Fade(1f, 0f, fadeOut);
-        SceneManager.LoadScene(nextScene);
+        ScreenFader.Carregar(nextScene);
     }
 
     IEnumerator Fade(float from, float to, float duration)

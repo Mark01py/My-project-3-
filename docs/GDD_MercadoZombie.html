@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>GDD - Mercado Zombie</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1c1c22; }
+  h1 { font-size: 26pt; margin: 0 0 4px; color: #123f3a; }
+  h2 { font-size: 15pt; color: #123f3a; border-bottom: 2px solid #1f6f66; padding-bottom: 3px; margin-top: 22px; page-break-after: avoid; }
+  h3 { font-size: 12pt; color: #1f6f66; margin: 14px 0 4px; page-break-after: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.5pt; page-break-inside: avoid; }
+  th { background: #1f6f66; color: #fff; text-align: left; padding: 5px 7px; }
+  td { border: 1px solid #c9d3d1; padding: 4px 7px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f2f7f6; }
+  img { max-width: 100%; border: 1px solid #c9d3d1; }
+  figure { margin: 8px 0 12px; page-break-inside: avoid; }
+  figcaption { font-size: 8.5pt; color: #555; margin-top: 2px; }
+  .capa { text-align: center; padding-top: 40mm; page-break-after: always; }
+  .capa img { width: 62%; border: none; }
+  .capa p { font-size: 12pt; margin: 4px 0; }
+  .nota { background: #fff7e0; border-left: 4px solid #e0a800; padding: 6px 10px; margin: 8px 0; font-size: 9.5pt; }
+  .duas { display: flex; gap: 8px; } .duas figure { flex: 1; }
+  code { background: #eef2f1; padding: 0 3px; border-radius: 3px; }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="capa">
+  <img src="../Assets/Materials/novo_logo_FANS (1).png" alt="FANS">
+  <h1>MERCADO ZOMBIE</h1>
+  <p><b>Game Design Document - versão final (Etapa 3)</b></p>
+  <p>Tópicos Especiais - Desenvolvimento de Jogos · Engenharia de Software</p>
+  <p>Faculdade de Nova Serrana (FANS)</p>
+  <p style="margin-top:30px">Integrantes: Philipe Augusto · Marcos Augusto</p>
+  <p>Unity 6 (6000.3) · URP · C#</p>
+</div>
+
+<h2>1. Conceito</h2>
+<p>Em uma sexta-feira como todas as outras em BH, um jovem de 19 anos sai de casa para tomar um copão e pitar um vape no Mercado Novo.
+Depois de algum tempo no bar, ele ouve gritos e percebe o alvoroço na entrada: são <b>zumbis</b>. Com uma garrafa quebrada e alguns tragos de vape para recuperar a vida,
+ele precisa limpar o mercado, fase por fase.</p>
+<table>
+  <tr><th style="width:28%">Item</th><th>Descrição</th></tr>
+  <tr><td>Gênero e tema</td><td>Sobrevivência e arcade, em 3D com câmera isométrica (Cinemachine), um jogador</td></tr>
+  <tr><td>Classificação</td><td>16+ (violência de fantasia contra zumbis e referência a cigarro eletrônico)</td></tr>
+  <tr><td>Plataforma</td><td>Windows (build executável) · teclado e mouse</td></tr>
+  <tr><td>Objetivo</td><td>Derrotar todos os zumbis de cada fase para avançar; chegar à tela de vitória sem perder as 3 vidas</td></tr>
+  <tr><td>Referências</td><td>Project Zomboid (mecânica), Outlast (clima), estética low poly colorida</td></tr>
+  <tr><td>Evolução em relação ao GDD de abril</td><td>O GDD inicial previa RPG com waves e defesa de lojinhas. O jogo final é uma ação por fases: o foco passou a ser IA com máquina de estados, animação, física e otimização.</td></tr>
+</table>
+
+<h2>2. Controles</h2>
+<table>
+  <tr><th style="width:35%">Entrada</th><th>Ação</th></tr>
+  <tr><td>W A S D</td><td>Mover (movimento por física, Rigidbody)</td></tr>
+  <tr><td>Botão esquerdo do mouse</td><td>Atacar com a garrafa (cooldown de 2 s)</td></tr>
+  <tr><td>Espaço</td><td>Usar a essência guardada (vida, velocidade ou força), com animação de beber</td></tr>
+  <tr><td>E</td><td>Interagir (portas com dobradiça e elevador físico)</td></tr>
+  <tr><td>Esc</td><td>Pausar / continuar</td></tr>
+</table>
+
+<h2>3. Fluxo do jogo (início, meio e fim)</h2>
+<div class="duas">
+  <figure><img src="itch/01_abertura_logo_fans.png"><figcaption>Abertura com o logo da FANS</figcaption></figure>
+  <figure><img src="itch/02_menu_principal.png"><figcaption>Menu principal: Iniciar, Controles, Créditos e Sair</figcaption></figure>
+</div>
+<div class="duas">
+  <figure><img src="itch/03_menu_controles.png"><figcaption>Painel de controles</figcaption></figure>
+  <figure><img src="itch/04_menu_creditos.png"><figcaption>Painel de créditos</figcaption></figure>
+</div>
+<ul>
+  <li><b>Início:</b> Splash (logo) → menu principal → fase 1, que abre com a introdução "Como jogar" (objetivo e controles) e mantém o jogo parado até uma tecla.</li>
+  <li><b>Meio:</b> três fases com dificuldade crescente (mais zumbis e tipos mais rápidos), essências de vida, velocidade e força, chaves e objetivos.</li>
+  <li><b>Fim:</b> tela de <b>vitória</b> ao eliminar os zumbis da fase 3; tela de <b>derrota</b> ao perder as 3 vidas. Ambas voltam ao menu ou reiniciam.</li>
+  <li><b>Pausa:</b> Continuar, Reiniciar, Menu Principal e sliders de volume de música e efeitos; o jogo é pausado de fato (<code>Time.timeScale = 0</code>).</li>
+</ul>
+<div class="duas">
+  <figure><img src="itch/05_fase1_introducao.png"><figcaption>Introdução da fase 1</figcaption></figure>
+  <figure><img src="itch/08_menu_pausa.png"><figcaption>Menu de pausa com Reiniciar e volumes</figcaption></figure>
+</div>
+
+<h2>4. Progressão e dificuldade</h2>
+<table>
+  <tr><th>Fase</th><th>Zumbis</th><th>Tipos</th><th>Observação</th></tr>
+  <tr><td>1 - Introdução</td><td>14</td><td>Verde</td><td>Apresenta controles, ataque e essências</td></tr>
+  <tr><td>2 - Expansão</td><td>25</td><td>Verde e amarelo (rápido)</td><td>Mais zumbis e perseguições rápidas</td></tr>
+  <tr><td>3 - Domínio</td><td>41</td><td>Verde, amarelo e roxo (lento)</td><td>Combina todos os tipos; última fase antes da vitória</td></tr>
+</table>
+<p>A passagem de fase é feita pelo <code>EnemySceneChanger</code> quando não restam inimigos. O <code>ObjectiveManager</code> mostra o objetivo "Derrote os zumbis" com contagem.
+Relações entre sistemas: derrotar zumbis conclui o objetivo e libera a próxima fase; essências recuperam vida ou dão bônus temporários que permitem enfrentar hordas maiores;
+o barulho do jogador (passos, golpes, essências) atrai zumbis e o alerta de um zumbi chama os vizinhos.</p>
+
+<h2 class="pb">5. Inimigos e Inteligência Artificial</h2>
+<table>
+  <tr><th>Tipo</th><th>Cor</th><th>Velocidade de perseguição</th><th>Papel</th></tr>
+  <tr><td>Zumbi (comum)</td><td>Verde (cor original)</td><td>3,5</td><td>Inimigo base</td></tr>
+  <tr><td>Zumbi atleta</td><td>Amarelo</td><td>6</td><td>Rápido, pressiona o jogador</td></tr>
+  <tr><td>Zumbi lento</td><td>Roxo</td><td>2</td><td>Lento, aparece só na fase 3</td></tr>
+</table>
+<h3>Máquina de estados (FSM)</h3>
+<p>O <code>EnemyBrain</code> guarda o estado atual (<code>IEnemyState</code>: Enter, Update, Exit); cada comportamento é uma classe separada em <code>Assets/Scripts/AI</code>.</p>
+<table>
+  <tr><th style="width:18%">Estado</th><th>Comportamento</th><th style="width:28%">Sai para</th></tr>
+  <tr><td>Idle</td><td>Parado por um instante</td><td>Patrol/Wander, Chase, Investigate</td></tr>
+  <tr><td>Patrol</td><td>Anda entre <code>PatrolPoint_A..D</code> do spawner</td><td>Chase, Investigate</td></tr>
+  <tr><td>Wander</td><td>Vaga por pontos aleatórios do NavMesh (sem pontos de patrulha)</td><td>Chase, Investigate</td></tr>
+  <tr><td>Investigate</td><td>Vai até o local de um ruído ou alerta de aliado</td><td>Chase, Search</td></tr>
+  <tr><td>Chase</td><td>Persegue o jogador visível</td><td>Attack, Search</td></tr>
+  <tr><td>Attack</td><td>Para, encara o jogador e ataca (cooldown 1,2 s; dano no Animation Event)</td><td>Chase</td></tr>
+  <tr><td>Search</td><td>Vai à última posição conhecida e procura por 5 s</td><td>Chase, Return</td></tr>
+  <tr><td>Hurt</td><td>Reação ao dano (tranco por código)</td><td>Chase</td></tr>
+  <tr><td>Dead</td><td>Ragdoll (Character Joints), sai da contagem da fase, some em 4 s</td><td>-</td></tr>
+  <tr><td>Return</td><td>Volta ao ponto de origem</td><td>Idle, Chase, Investigate</td></tr>
+</table>
+<h3>Percepção e navegação</h3>
+<ul>
+  <li><b>EnemySensor:</b> distância + ângulo de visão (120°) + <code>Linecast</code> do <code>EyePoint</code> até o jogador contra a LayerMask de obstáculos; parede bloqueia a visão (sem falso positivo). Consulta a cada 0,15 s.</li>
+  <li><b>NoiseSystem / PlayerNoise:</b> passos, golpes e essências emitem ruído (<code>OverlapSphere</code> na layer Enemy) que leva ao estado Investigate.</li>
+  <li><b>EnemyCommunication:</b> ao começar a perseguir, o zumbi avisa os aliados em um raio de 20.</li>
+  <li><b>EnemyMovement:</b> <code>NavMeshAgent</code>; destinos fora do NavMesh são projetados no ponto navegável mais próximo.</li>
+  <li><b>Balanceamento:</b> velocidades, tempo de reação (0,3 s), alcance de ataque (1,8), cooldown, tempo de busca (5 s) e raios são campos públicos no Inspector.</li>
+</ul>
+<div class="duas">
+  <figure><img src="itch/10_fase3_jogo.png"><figcaption>Fase 3: zumbis em perseguição</figcaption></figure>
+  <figure><img src="itch/07_fase1_combate.png"><figcaption>Golpe da garrafa sincronizado com a animação</figcaption></figure>
+</div>
+
+<h2>6. Personagens e animação</h2>
+<h3>Skatista (jogador) - <code>SkatistaControler</code></h3>
+<ul>
+  <li><b>Base Layer:</b> Blend Tree <b>2D</b> (Freeform Cartesian) com os parâmetros <code>MoveX</code> e <code>MoveY</code> (velocidade relativa ao corpo): Idle em (0,0) e Walk nas demais direções. Só há clipes de Idle e Walk, então os lados e a ré reaproveitam o mesmo clipe (a ré o toca ao contrário).</li>
+  <li><b>Layer UpperBody:</b> Override com <b>Avatar Mask</b> (tronco, cabeça e braços) para Attack e Drink, assim as pernas continuam andando durante o golpe ou o gole.</li>
+  <li><b>Animation Event:</b> o clipe de ataque chama <code>AttackHit</code> no ponto mais avançado do golpe; só então a garrafa abre a janela de dano (0,4 s) e toca o som. Há timer de segurança de 0,8 s.</li>
+  <li>Dano e morte: estados <b>Hurt</b> e <b>Dead</b> na Base Layer (triggers <code>Hurt</code>, <code>Die</code>, <code>Revive</code>). Ao morrer o personagem cai, o jogo espera 1,3 s e então renasce (ou vai à derrota na última vida), com o movimento bloqueado e invencibilidade durante a queda.</li>
+  <li>Parâmetros: <code>IsMoving</code>, <code>Speed</code>, <code>MoveX</code>, <code>MoveY</code>, <code>Attack</code>, <code>Drink</code>, <code>Hurt</code>, <code>Die</code>, <code>Revive</code> (Attack, Drink, Hurt, Die e Revive são Triggers).</li>
+</ul>
+<h3>Zumbis - <code>Zumbi.controller</code></h3>
+<ul>
+  <li>Blend Tree <b>2D</b> com <code>Speed</code> (velocidade real do NavMeshAgent) × <code>Alert</code> (0 calmo, 1 perseguindo): o mesmo clipe de andar toca mais lento na patrulha e mais rápido na perseguição.</li>
+  <li>Estado Attack com Animation Event <code>AnimHit</code>: o dano sai quando o punho chega ao ponto do golpe (verificado em teste: 41 eventos em 42 s com zumbis atacando).</li>
+  <li>Dano: estado <b>Hurt</b> no Animator (trigger <code>Hurt</code>, clipe de inclinação do corpo). Morte: ragdoll com Character Joints em 11 ossos.</li>
+</ul>
+<div class="nota">Observação: os clipes de dano e de morte são simples (inclinação do corpo), criados no projeto, e não capturas de movimento do Mixamo. Basta trocar os clipes dos estados Hurt e Dead por animações do Mixamo para um resultado mais natural.</div>
+
+<h2 class="pb">7. Mecânicas e física</h2>
+<ul>
+  <li><b>Movimento por física:</b> entrada lida em <code>Update</code>; velocidade aplicada ao Rigidbody em <code>FixedUpdate</code> (o player colide com paredes e empurra objetos). Physic Material sem atrito no player.</li>
+  <li><b>Layers e LayerMask:</b> Player, Enemy e Interactable (ruído, visão e interação usam máscaras).</li>
+  <li><b>Interação (E):</b> <code>OverlapSphere</code> + <code>Linecast</code>; <code>IInteractable</code> (portas e elevador).</li>
+  <li><b>Joints:</b> Hinge (porta), Fixed (barreira quebrável), Spring (plataforma), Configurable (elevador), Character (ragdoll dos zumbis).</li>
+  <li><b>Outras:</b> inventário simples, checkpoints, objetos destrutíveis, área de dano com Trigger, plataforma móvel, objetivos, eventos (<code>GameEvents</code>) e ScriptableObject (<code>ItemData</code>).</li>
+  <li><b>Código modular:</b> um script por responsabilidade (movimento, ataque, vida, interação, dano, IA em estados).</li>
+</ul>
+
+<h2 class="pb">8. Otimização</h2>
+<h3>8.1 Técnicas aplicadas</h3>
+<table>
+  <tr><th style="width:24%">Técnica</th><th>Aplicação no projeto</th></tr>
+  <tr><td>Object Pooling</td><td><code>FragmentPool</code> (fragmentos de objetos destruídos) e <code>EffectPool</code> (partículas de impacto e coleta): objetos criados uma vez e reaproveitados, sem Instantiate/Destroy por golpe.</td></tr>
+  <tr><td>Redução de chamadas ao Update()</td><td>Sensor de visão consulta a cada 0,15 s; raio de chão dos zumbis a cada 0,1 s; caminho do NavMesh a cada 0,1 s; interação a cada 0,1 s; estados criados uma vez (menos lixo para o GC); componentes de efeito só têm Update enquanto ativos.</td></tr>
+  <tr><td>FixedUpdate()</td><td>Movimento do jogador por Rigidbody e física das plataformas.</td></tr>
+  <tr><td>Static Batching</td><td>Ligado no Player Settings; 125 de 142 renderers de cenário marcados como Static (os sem scripts, Rigidbody ou Animator).</td></tr>
+  <tr><td>Dynamic Batching</td><td>Ligado no Player Settings e nos dois URP assets.</td></tr>
+  <tr><td>Occlusion Culling</td><td>Occluders e occludees marcados e <b>bake</b> feito nas 4 cenas (dados em <code>Assets/Scenes/&lt;cena&gt;/OcclusionCullingData.asset</code>).</td></tr>
+  <tr><td>LOD</td><td>30 a 32 objetos pesados (de 1.000 a 7.400 triângulos) ganharam <code>LODGroup</code> com malha simplificada de 136 a 214 triângulos, gerada por agrupamento de vértices.</td></tr>
+  <tr><td>Compressão de texturas</td><td>25 texturas em compressão Crunch, máximo 1024: <b>12 MB → 3 MB</b> de memória.</td></tr>
+  <tr><td>Áudio</td><td>12 clipes em Vorbis; músicas longas em streaming.</td></tr>
+  <tr><td>Organização de assets</td><td>Pastas por tipo: Animations, Materials, Objects (e LOD), Prefab (Mecanicas), Scenes, Scripts (AI, Mecanicas, Player), Sounds, Physics, Resources/Efeitos.</td></tr>
+</table>
+
+<h3>8.2 Medições (Stats / Profiler)</h3>
+<p>Medido com <code>ProfilerRecorder</code> (os mesmos contadores da janela Stats: Batches, Draw Calls, SetPass Calls, Triangles, Vertices, Shadow Casters, Main Thread) na <b>Scene 1</b>,
+média de 90 frames em 4 pontos do mapa, 1280×720, GPU AMD Radeon RX 6600, mesma semente de aleatoriedade em todas as rodadas.
+<b>Antes</b> = sem LOD e sem Occlusion Culling; <b>Depois</b> = com LOD e Occlusion Culling.</p>
+<h3>Cenário sem zumbis (isola a geometria)</h3>
+<table>
+  <tr><th>Ponto</th><th>Triângulos antes → depois</th><th>Draw calls antes → depois</th><th>Batches antes → depois</th><th>Main thread (ms)</th><th>FPS</th></tr>
+  <tr><td>1 (início)</td><td>661.070 → 108.176 <b>(-84%)</b></td><td>200 → 232</td><td>152 → 174</td><td>3,28 → 3,50</td><td>300 → 281</td></tr>
+  <tr><td>2 (meio)</td><td>688.915 → 86.789 <b>(-87%)</b></td><td>157 → 206</td><td>118 → 166</td><td>3,14 → 3,35</td><td>313 → 294</td></tr>
+  <tr><td>3 (spawn)</td><td>36.707 → 19.289 <b>(-47%)</b></td><td>45 → 37</td><td>45 → 37</td><td>2,75 → 3,11</td><td>359 → 317</td></tr>
+  <tr><td>4 (canto)</td><td>36.275 → 33.598 <b>(-7%)</b></td><td>42 → 38</td><td>42 → 38</td><td>2,80 → 2,91</td><td>352 → 338</td></tr>
+</table>
+<h3>Cenário com zumbis</h3>
+<table>
+  <tr><th>Ponto</th><th>Triângulos antes → depois</th><th>Draw calls antes → depois</th><th>Shadow casters</th><th>Main thread (ms)</th><th>FPS</th></tr>
+  <tr><td>1 (início)</td><td>839.290 → 286.396 <b>(-66%)</b></td><td>256 → 288</td><td>241 → 186</td><td>3,57 → 3,89</td><td>275 → 253</td></tr>
+  <tr><td>2 (meio)</td><td>1.045.355 → 443.229 <b>(-58%)</b></td><td>238 → 290</td><td>225 → 159</td><td>3,53 → 3,68</td><td>280 → 267</td></tr>
+  <tr><td>3 (spawn)</td><td>319.313 → 284.744 (-11%)</td><td>117 → 109</td><td>39 → 39</td><td>3,21 → 3,35</td><td>307 → 294</td></tr>
+  <tr><td>4 (canto)</td><td>36.275 → 137.410 (*)</td><td>64 → 80</td><td>12 → 22</td><td>3,06 → 3,54</td><td>322 → 278</td></tr>
+</table>
+<p style="font-size:8.5pt">(*) No ponto 4 há mais zumbis na tela depois (eles patrulham de forma aleatória); a comparação limpa é a do cenário sem zumbis.</p>
+
+<h3>Gráficos</h3>
+<figure><img src="graficos/triangulos_cenario.svg"><figcaption>Triângulos por quadro, só o cenário</figcaption></figure>
+<figure><img src="graficos/triangulos_com_zumbis.svg"><figcaption>Triângulos por quadro, com zumbis</figcaption></figure>
+<figure><img src="graficos/draw_calls_cenario.svg"><figcaption>Draw calls por quadro, só o cenário</figcaption></figure>
+
+<h3>8.3 Análise (as perguntas da atividade de depuração)</h3>
+<ol>
+  <li><b>O jogo está otimizado para a quantidade de elementos?</b> A carga de <b>GPU</b> estava alta: de 840 mil a 1 milhão de triângulos por quadro no início do mapa, a maioria vinda de latas e objetos de cenário com milhares de triângulos. Depois do LOD ela caiu 58% a 87%. Em FPS não houve ganho nesta máquina (253 a 338 FPS), porque a GPU é forte e o limite está na CPU.</li>
+  <li><b>Onde está o gargalo?</b> Na <b>CPU</b> (main thread de 3 a 4 ms, 200 a 290 draw calls e 35 a 63 SetPass calls), não nos triângulos. Em hardware mais fraco os triângulos pesariam: por isso o LOD continua valendo. O <b>Occlusion Culling</b> teve efeito pequeno porque o mercado é uma cena aberta, com poucos occluders grandes; o <b>Static Batching</b> não mudou os batches porque o URP já usa o SRP Batcher.</li>
+  <li><b>Como otimizar o gargalo encontrado?</b> Reduzir draw calls e SetPass: agrupar materiais em atlas, combinar os props pequenos em uma malha, usar GPU Instancing para os objetos repetidos (latas, bancos, copos) e reduzir os shadow casters (186 a 241). O LOD adicionou ~0,2 a 0,4 ms de CPU; seria reduzido aplicando-o só aos objetos realmente pesados.</li>
+</ol>
+<div class="nota">Frame Debugger: usado para conferir os draw calls agrupados e as sombras. Os números acima vêm dos contadores do Profiler (equivalentes à janela Stats).</div>
+
+<h2>9. Polimento</h2>
+<ul>
+  <li><b>Feedback visual:</b> partículas de impacto ao acertar um zumbi (maiores na morte), partículas de coleta (chave e essências), flash vermelho na tela ao levar dano, tranco do zumbi atingido e ragdoll na morte.</li>
+  <li><b>Feedback sonoro:</b> música de menu e de fase (loop), passos, estocada, chave, vape, morte dos zumbis e vitória, com volumes ajustáveis (música e efeitos) no menu de pausa; configuração salva entre execuções.</li>
+  <li><b>Transições e iluminação:</b> fade entre todas as telas (<code>ScreenFader</code>), ambiente de cor fixa mais clara e luz de preenchimento (sem sombra) para as paredes viradas para a câmera não ficarem pretas.</li>
+  <li><b>Interface:</b> HUD (vida, vidas, força e velocidade), introdução, painéis do menu, abertura animada (fade) com o logo da FANS.</li>
+  <li><b>Bugs corrigidos nos testes:</b> personagem arrastado ao iniciar (colisor sólido da garrafa), zumbis presos na animação (Animator antigo na raiz), pés dos zumbis afundados (altura do NavMesh), garrafa fora da mão nas fases 2 e 3, evento de ataque disparando no fim do clipe, painéis do menu translúcidos.</li>
+</ul>
+
+<h2 class="pb">10. Assets e créditos</h2>
+<div class="nota">Itens marcados como <b>a confirmar</b> dependem da origem e da licença informadas pelo grupo antes da entrega; o GDD não deve afirmar licença sem comprovação.</div>
+<table>
+  <tr><th style="width:23%">Categoria</th><th>Assets</th><th style="width:25%">Origem</th><th style="width:22%">Licença</th></tr>
+  <tr><td>Motor</td><td>Unity 6 (URP, Input System, AI Navigation, Cinemachine, TextMesh Pro)</td><td>Unity Technologies</td><td>Unity Personal / pacotes Unity</td></tr>
+  <tr><td>Animações</td><td>Idle, Walk, Attack, Drinking (Skatista) e Idle, Walk, Punching (zumbis)</td><td>Adobe Mixamo (personagens "X Bot" e "The Boss")</td><td>Termos do Mixamo (uso em jogos permitido)</td></tr>
+  <tr><td>Personagens</td><td>Skatista (<code>Skatista.fbx</code>), Zumbi (<code>Zombie01.fbx</code>) e texturas amarela e roxa (derivadas da original)</td><td>A confirmar</td><td>A confirmar</td></tr>
+  <tr><td>Cenário 3D (22 modelos)</td><td>Mercado, mesas, banquinho, geladeira, prateleiras, lixeiras, lâmpada, vela, caixa de som, latinha, copos, garrafas, serveware, chave, vape, essências (vida, força, velocidade)</td><td>Material da disciplina / produzido pelo grupo (a confirmar)</td><td>A confirmar</td></tr>
+  <tr><td>Texturas e materiais</td><td>Pisos, paredes, madeira e demais materiais da pasta Materials</td><td>A confirmar</td><td>A confirmar</td></tr>
+  <tr><td>Efeitos visuais</td><td>VFX: Chama, Foguinhos, Fumaça, Moscas, Smell; partículas de impacto e coleta</td><td>Criados no projeto (VFX Graph e Particle System)</td><td>Próprios do grupo</td></tr>
+  <tr><td>Áudio</td><td>Música de menu e de fase; passos, estocada, vape, metal, mosquitos, zumbis (lento, rápido e forte), morte e vitória</td><td>A confirmar (origem de cada arquivo)</td><td>A confirmar (verificar atribuição exigida)</td></tr>
+  <tr><td>Fontes</td><td>Storm Gust (títulos e botões); Liberation Sans (textos)</td><td>Storm Gust: a confirmar; Liberation Sans: padrão do TextMesh Pro</td><td>Storm Gust: a confirmar; Liberation Sans: SIL OFL</td></tr>
+  <tr><td>Logo</td><td>Logo da Faculdade de Nova Serrana</td><td>FANS</td><td>Uso institucional</td></tr>
+</table>
+
+<h3>Contagem de assets visuais diferentes (mínimo exigido: 25)</h3>
+<table>
+  <tr><th style="width:24%">Tipo</th><th>Itens</th><th style="width:10%">Qtd.</th></tr>
+  <tr><td>Modelos 3D de cenário e props</td><td>Mercado, mesa, banquinho, geladeira, prateleira, lixeira, lâmpada, vela, caixa de som, latinha, copo, garrafa, garrafa inteira, serveware, chave, vape, essência de vida, essência de força, essência de velocidade</td><td>19</td></tr>
+  <tr><td>Personagens</td><td>Skatista e zumbi (com 3 variações de cor: verde, amarelo e roxo)</td><td>2</td></tr>
+  <tr><td>Efeitos (VFX Graph)</td><td>Chama, foguinhos, fumaça, cheiro (Smell) e moscas</td><td>5</td></tr>
+  <tr><td>Efeitos (partículas)</td><td>Impacto e coleta</td><td>2</td></tr>
+  <tr><td>Interface</td><td>Logo da FANS, fonte Storm Gust, HUD (vida, vidas, força, velocidade), painéis de menu, pausa e introdução</td><td>4+</td></tr>
+  <tr><td colspan="2"><b>Total</b></td><td><b>32+</b></td></tr>
+</table>
+
+<h2>11. Integrantes e responsabilidades</h2>
+<table>
+  <tr><th style="width:25%">Integrante</th><th>Responsabilidades (conforme o histórico do repositório; confirmar)</th></tr>
+  <tr><td>Philipe Augusto</td><td>IA dos zumbis (FSM, sensor, NavMesh), animações e Animators, mecânicas e física (Joints), áudio, menus, otimização e medições, build e GDD</td></tr>
+  <tr><td>Marcos Augusto</td><td>Criação do projeto e do cenário: modelos, materiais, fontes, cenas e ajustes de assets</td></tr>
+</table>
+<p>Repositório: <code>github.com/Mark01py/My-project-3-</code></p>
+
+<h2>12. Escopo e limitações</h2>
+<ul>
+  <li>Clipes de dano e morte simples (sem Mixamo); lados e ré reaproveitam o clipe de andar.</li>
+  <li>A câmera é isométrica fixa; o jogo não possui salvamento de progresso entre sessões.</li>
+  <li>Balanceamento: o dano de cada zumbi é 40 dividido pela raiz do número de zumbis da fase (<code>DifficultyScaler</code>, 10,7 na fase 1, 8 na 2 e 6,2 na 3), com invencibilidade de 1 s após o golpe; no pior caso (jogador parado na horda) a fase 1 e a 2 não matam em 60 s e a 3 mata em cerca de 17 s.</li>
+</ul>
+</body>
+</html>

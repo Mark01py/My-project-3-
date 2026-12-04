@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -53,6 +54,10 @@ public class PlayerHealth : MonoBehaviour
         // reduz a vida
         currentHealth -= damage;
 
+        // feedback visual (flash vermelho na tela) e animação de dano
+        GameEvents.RaisePlayerDamaged(damage);
+        if (currentHealth > 0f) Animar("Hurt");
+
         Debug.Log("Player tomou dano. Vida atual: " + currentHealth);
 
         // se a vida acabou, morre
@@ -95,8 +100,24 @@ public class PlayerHealth : MonoBehaviour
 
         Debug.Log("Player morreu. Mortes: " + deaths);
 
+        // animação de morte: o personagem cai, o jogo espera um instante e só então renasce ou vai para a derrota
+        StartCoroutine(SequenciaDeMorte(deaths >= maxDeaths));
+    }
+
+    IEnumerator SequenciaDeMorte(bool definitiva)
+    {
+        // invencível e parado enquanto cai
+        nextDamageAllowedTime = Time.time + 100f;
+        var mov = GetComponent<PlayerMovement>();
+        if (mov != null) mov.enabled = false;
+        Rigidbody corpo = GetComponent<Rigidbody>();
+        if (corpo != null) corpo.linearVelocity = Vector3.zero;
+        Animar("Die");
+
+        yield return new WaitForSeconds(1.3f);
+
         // se atingiu o limite de mortes, vai para a tela de derrota
-        if (deaths >= maxDeaths)
+        if (definitiva)
         {
             // salva a fase atual antes de ir para a tela de derrota
             // isso permite o botão "Reiniciar fase" voltar para a fase certa
@@ -109,13 +130,22 @@ public class PlayerHealth : MonoBehaviour
             PlayerPrefs.Save();
 
             // carrega a tela de derrota
-            SceneManager.LoadScene(defeatSceneName);
+            ScreenFader.Carregar(defeatSceneName);
         }
         else
         {
             // se ainda não atingiu o limite de mortes, renasce
             Respawn();
+            Animar("Revive");
+            if (mov != null) mov.enabled = true;
         }
+    }
+
+    // dispara um trigger do Animator humanoide do Skatista (Hurt, Die, Revive), se existir
+    void Animar(string trigger)
+    {
+        foreach (var a in GetComponentsInChildren<Animator>())
+            if (a.isHuman) { a.SetTrigger(trigger); return; }
     }
 
     // renasce o player

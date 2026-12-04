@@ -125,6 +125,12 @@ public class PlayerEssenceController : MonoBehaviour
     }
 
     // usa a essência armazenada
+    // usa a essência guardada (mesma ação da tecla Espaço); também usado por testes automatizados
+    public void UsarEssencia()
+    {
+        UseEssence();
+    }
+
     void UseEssence()
     {
         // se não possui essência, não faz nada
