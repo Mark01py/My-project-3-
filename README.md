@@ -45,7 +45,7 @@ A dificuldade aumenta a cada fase: mais zumbis e tipos mais rápidos (verde, ama
 - Estados: Idle, Patrol (entre `PatrolPoint_A..D`), Wander, Investigate, Chase, Attack, Search, Hurt, Dead, Return.
 - Percepção: distância + ângulo de visão + `Linecast` até o jogador (parede bloqueia). Barulhos (`PlayerNoise`) e
   alertas de aliados (`EnemyCommunication`) levam ao estado Investigate.
-- Movimento separado da lógica: `EnemyMovement` (NavMeshAgent); animação separada: `EnemyAnimator` (Blend Tree 1D de Speed,
+- Movimento separado da lógica: `EnemyMovement` (NavMeshAgent); animação separada: `EnemyAnimator` (Blend Tree 2D Speed x Alert,
   triggers Attack/Hurt e Animation Event no momento do golpe).
 - Na morte o zumbi vira ragdoll (Character Joints).
 
