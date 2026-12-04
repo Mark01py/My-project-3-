@@ -19039,8 +19039,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27edd613c842b4343a72c6ca386bfc4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DifficultyScaler
-  damageBudget: 40
-  minDamage: 4
+  damageBudget: 80
+  minDamage: 6
   fastSpeed: 5
   fastMultiplier: 0.8
   slowSpeed: 2.5

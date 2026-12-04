@@ -92,11 +92,10 @@ public class EnemyBrain : MonoBehaviour
                 sensor.player = playerObject.transform;
         }
 
-        // o corpo principal do inimigo nao colide com o player (nao o empurra); o dano vem do ataque
-        var myCollider = GetComponent<Collider>();
-        if (sensor != null && sensor.player != null && myCollider != null)
-            foreach (var c in sensor.player.GetComponentsInChildren<Collider>())
-                Physics.IgnoreCollision(myCollider, c, true);
+        // o zumbi e um obstaculo solido: o player nao o atravessa. O corpo e cinematico (movido so pelo NavMeshAgent),
+        // assim ele nao e empurrado nem lanca o player; o dano vem do ataque, nao do contato.
+        var corpo = GetComponent<Rigidbody>();
+        if (corpo != null) corpo.isKinematic = true;
 
         ChangeState(Routine());
     }
