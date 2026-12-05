@@ -1,0 +1,5 @@
+{ "etiqueta": "area_menor", "areas": 1, "configs": [
+  { "config": "sem_oclusao", "batches": 80, "drawCalls": 122, "setPass": 8, "triangulos": 96966, "vertices": 65292, "renderersVisiveis": 71, "renderersTotal": 72 },
+  { "config": "oclusao_portal_aberto", "batches": 46, "drawCalls": 70, "setPass": 8, "triangulos": 47790, "vertices": 32284, "renderersVisiveis": 38, "renderersTotal": 72 },
+  { "config": "oclusao_portal_fechado", "batches": 12, "drawCalls": 20, "setPass": 8, "triangulos": 174, "vertices": 354, "renderersVisiveis": 7, "renderersTotal": 72 }
+] }

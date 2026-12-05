@@ -1,0 +1,6 @@
+{ "modo": "PO", "portaisAbertos": true, "portas": [
+  { "porta": "Porta", "pos": "(25.13, 2.06, 13.68)", "batches": 90, "drawCalls": 90, "triangulos": 152258, "skinnedVisiveis": 7 },
+  { "porta": "Porta (1)", "pos": "(25.13, 2.06, -13.47)", "batches": 86, "drawCalls": 86, "triangulos": 137608, "skinnedVisiveis": 5 },
+  { "porta": "Porta (2)", "pos": "(-25.21, 2.06, -13.47)", "batches": 41, "drawCalls": 42, "triangulos": 6815, "skinnedVisiveis": 0 },
+  { "porta": "Porta (3)", "pos": "(-25.21, 2.06, 13.68)", "batches": 44, "drawCalls": 45, "triangulos": 5252, "skinnedVisiveis": 0 }
+] }

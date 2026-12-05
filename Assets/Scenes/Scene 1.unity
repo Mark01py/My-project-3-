@@ -1707,6 +1707,7 @@ GameObject:
   - component: {fileID: 225893510}
   - component: {fileID: 225893514}
   - component: {fileID: 225893515}
+  - component: {fileID: 225893516}
   m_Layer: 0
   m_Name: Porta (1)
   m_TagString: Untagged
@@ -1836,6 +1837,16 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
+--- !u!41 &225893516
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 225893509}
+  m_Open: 0
+  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 1, z: 1}
 --- !u!1001 &231627936
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7303,6 +7314,7 @@ GameObject:
   - component: {fileID: 863115542}
   - component: {fileID: 863115546}
   - component: {fileID: 863115547}
+  - component: {fileID: 863115548}
   m_Layer: 0
   m_Name: Porta
   m_TagString: Untagged
@@ -7432,6 +7444,16 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
+--- !u!41 &863115548
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 863115541}
+  m_Open: 0
+  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 1, z: 1}
 --- !u!1 &877979025
 GameObject:
   m_ObjectHideFlags: 0
@@ -7941,7 +7963,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Garrafa
   damage: 5
-  attackWindow: 0.4
+  reachForward: 1.1
+  reachRadius: 1.9
+  maxTargets: 3
 --- !u!65 &918062528
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8519,6 +8543,7 @@ GameObject:
   - component: {fileID: 956420271}
   - component: {fileID: 956420275}
   - component: {fileID: 956420276}
+  - component: {fileID: 956420277}
   m_Layer: 0
   m_Name: Porta (2)
   m_TagString: Untagged
@@ -8648,6 +8673,16 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
+--- !u!41 &956420277
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 956420270}
+  m_Open: 0
+  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 1, z: 1}
 --- !u!1001 &959094670
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14025,6 +14060,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1572084121}
   m_Mesh: {fileID: 4300000, guid: 2ae6e8db6fbaea04492ef3cd0d52e1d6, type: 2}
+--- !u!1 &1573370075
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1573370077}
+  - component: {fileID: 1573370076}
+  m_Layer: 0
+  m_Name: Area de Oclusao
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!192 &1573370076
+OcclusionArea:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1573370075}
+  serializedVersion: 2
+  m_Size: {x: 91.2, y: 20.763533, z: 78.40001}
+  m_Center: {x: 2.3999996, y: 5.1497664, z: -0.0000019073486}
+  m_IsViewVolume: 1
+--- !u!4 &1573370077
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1573370075}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1575780935
 GameObject:
   m_ObjectHideFlags: 0
@@ -14896,6 +14974,7 @@ GameObject:
   - component: {fileID: 1632078630}
   - component: {fileID: 1632078634}
   - component: {fileID: 1632078635}
+  - component: {fileID: 1632078636}
   m_Layer: 0
   m_Name: Porta (3)
   m_TagString: Untagged
@@ -15025,6 +15104,16 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
+--- !u!41 &1632078636
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1632078629}
+  m_Open: 0
+  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 1, z: 1}
 --- !u!1 &1655283333 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f4e6e181ea2e0a140ab93ebd8d5ac551, type: 3}
@@ -20380,3 +20469,4 @@ SceneRoots:
   - {fileID: 1493743993}
   - {fileID: 1995432286}
   - {fileID: 1107251382}
+  - {fileID: 1573370077}
