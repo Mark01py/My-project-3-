@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório de Otimização – Mercado Zombie</title><style>
+@page{size:A4;margin:16mm 14mm}body{font-family:Segoe UI,Arial,sans-serif;font-size:10.5pt;color:#1b1b1b;line-height:1.45}
+h1{font-size:22pt;margin:0 0 4px}h2{font-size:15pt;border-bottom:2px solid #c0392b;padding-bottom:3px;margin-top:22px;page-break-after:avoid}h3{font-size:12pt;margin:14px 0 4px;page-break-after:avoid}h4{margin:10px 0 4px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:9.5pt}th,td{border:1px solid #bbb;padding:4px 6px;text-align:left}th{background:#f1f1f1}
+img{max-width:100%;border:1px solid #ccc}.g{display:flex;gap:8px}.g>div{flex:1;text-align:center;font-size:9pt}.g img{width:100%}
+.b{background:#eee;height:20px;position:relative;margin-bottom:6px}.b div{height:100%}.b span{position:absolute;left:6px;top:1px;font-size:9.5pt;font-weight:600}.l{font-size:9pt}
+.nota{background:#fff6e5;border-left:4px solid #e67e22;padding:6px 10px;margin:8px 0}.ok{background:#eaf7ee;border-left:4px solid #27ae60;padding:6px 10px;margin:8px 0}
+.cap{font-size:8.5pt;color:#555;margin:2px 0 8px}pre{background:#f4f4f4;padding:6px;font-size:8.5pt;overflow:auto}
+</style></head><body>
+<h1>Relatório de Otimização – Unity 6</h1>
+<div>Projeto: <b>Mercado Zombie</b> (survival arcade 3D) · Unity 6000.3.11f1 · URP · Placa de vídeo AMD Radeon RX 6600 · Windows 11<br>Disciplina: Tópicos Especiais – Desenvolvimento de Jogos · Repositório: github.com/Mark01py/My-project-3-</div>
+
+<h2>1. Técnicas implementadas</h2>
+<table><tr><th>Técnica</th><th>Onde está no projeto</th></tr>
+<tr><td><b>Occlusion Culling</b> (bake)</td><td>Fases 1, 2 e 3: 125 a 130 renderers marcados como <i>Occluder Static</i> / <i>Occludee Static</i>, Smallest Occluder 2 m, Smallest Hole 0,25 m, <i>Use Occlusion Culling</i> ligado na câmera. Dados em <code>Assets/Scenes/Scene N/OcclusionCullingData.asset</code>. Editor: <code>BakeOcclusion.cs</code>.</td></tr>
+<tr><td><b>Occlusion Area</b></td><td>Objeto "Area de Oclusao" em cada fase (91 × 21 × 78 m, cobre todo o mapa e a posição da câmera), configurada como <i>Is View Volume</i>. Editor: <code>OclusaoSetup.cs</code>.</td></tr>
+<tr><td><b>Occlusion Portal</b></td><td>Um <code>OcclusionPortal</code> em cada uma das 4 portas com chave (<code>KeyDoor</code>) das 3 fases: fechado enquanto a porta está fechada; ao abrir com a chave, o script abre o portal. Cena de demonstração <code>OclusaoDemo</code> (duas salas, porta e portal; tecla <b>E</b> abre/fecha).</td></tr></table>
+<p>O jogo já tinha, de entregas anteriores, LOD por simplificação de malha, compressão de texturas e áudio, static batching e pooling; esses itens estão no GDD. Este relatório trata das técnicas de visibilidade pedidas neste trabalho.</p>
+
+<h2>2. Método</h2>
+<ul><li>Mesma câmera, mesma cena e mesma resolução (1280 × 720) em todas as comparações; só muda a técnica ligada.</li>
+<li>Contadores do <b>Stats</b> (Game view) e do <b>Profiler</b> (<code>ProfilerRecorder</code>: Batches, Draw Calls, SetPass, Triangles, Vertices), com média de 90 quadros por ponto.</li>
+<li>Cena <b>OclusaoDemo</b>: ambiente controlado, criado para isolar o efeito de oclusão e portal (sala da frente + parede + porta + sala de trás com 63 objetos).</li>
+<li>Fases do jogo: 6 pontos de observação fixos, com os zumbis ativos (mesma semente aleatória).</li></ul>
+
+<h2>3. Resultados</h2>
+<h3>3.1 Identificação pela Status Bar (janela Stats da Unity)</h3>
+<p>A janela <b>Stats</b> do Game view mostra, em tempo real, Batches, Tris, Verts, SetPass calls e tempo de CPU/GPU. As capturas abaixo foram tiradas diretamente do editor da Unity, na cena OclusaoDemo, com a câmera parada olhando para a porta, nas três configurações:</p>
+<div class="g"><div><img src="img/recorte_stats_1_sem_oclusao.png">1) sem Occlusion Culling</div><div><img src="img/recorte_stats_2_oclusao_portal_aberto.png">2) Occlusion Culling, portal aberto</div><div><img src="img/recorte_stats_3_oclusao_portal_fechado.png">3) Occlusion Culling, portal fechado</div></div>
+<div class="g" style="margin-top:6px"><div><img src="img/recorte_game_1_sem_oclusao.png">Game view – sem oclusão</div><div><img src="img/recorte_game_2_oclusao_portal_aberto.png">Game view – portal aberto</div><div><img src="img/recorte_game_3_oclusao_portal_fechado.png">Game view – portal fechado</div></div>
+<p class="cap">A câmera enxerga a mesma coisa nas três imagens (parede e porta); a diferença está no que é enviado para desenhar atrás delas.</p>
+<table><tr><th>Configuração (Stats do editor)</th><th>Batches</th><th>Tris</th><th>Verts</th></tr>
+<tr><td>Sem Occlusion Culling</td><td>87</td><td>97,0 mil</td><td>65,4 mil</td></tr>
+<tr><td>Occlusion Culling + portal aberto</td><td>49</td><td>38,6 mil</td><td>26,2 mil</td></tr>
+<tr><td>Occlusion Culling + portal fechado</td><td>19</td><td>227</td><td>485</td></tr></table>
+<div class="nota">O valor de FPS e o tempo de CPU que aparecem nessas capturas <b>não servem de comparação</b>: o editor ficou parado enquanto o script de captura tirava a foto da tela (por isso alguns quadros mostram poucos FPS). Por isso a comparação usa Batches, Tris e Verts, que não dependem disso.</div>
+<p>As mesmas medidas, agora pelos contadores do Profiler (média de 90 quadros, sem influência do editor):</p>
+<h4>Batches (lotes de desenho)</h4><div class="l">Sem Occlusion Culling</div><div class="b"><div style="width:100.0%;background:#c0392b"></div><span>80</span></div><div class="l">Occlusion Culling + portal aberto</div><div class="b"><div style="width:52.5%;background:#e67e22"></div><span>42</span></div><div class="l">Occlusion Culling + portal fechado</div><div class="b"><div style="width:15.0%;background:#27ae60"></div><span>12</span></div><h4>Triângulos renderizados</h4><div class="l">Sem Occlusion Culling</div><div class="b"><div style="width:100.0%;background:#c0392b"></div><span>96,966</span></div><div class="l">Occlusion Culling + portal aberto</div><div class="b"><div style="width:42.9%;background:#e67e22"></div><span>41,646</span></div><div class="l">Occlusion Culling + portal fechado</div><div class="b"><div style="width:0.2%;background:#27ae60"></div><span>174</span></div>
+<table><tr><th>Configuração</th><th>Batches</th><th>Draw calls</th><th>Triângulos</th><th>Vértices</th><th>Renderers visíveis</th></tr>
+<tr><td>Sem Occlusion Culling</td><td>80</td><td>122</td><td>96,966</td><td>65,292</td><td>71 de 72</td></tr><tr><td>Occlusion Culling + portal aberto</td><td>42</td><td>66</td><td>41,646</td><td>28,164</td><td>34 de 72</td></tr><tr><td>Occlusion Culling + portal fechado</td><td>12</td><td>20</td><td>174</td><td>354</td><td>7 de 72</td></tr></table>
+<div class="ok"><b>Leitura:</b> na cena controlada, o Occlusion Culling reduz os triângulos em 57% (96.966 → 41.646) só por esconder a sala de trás atrás da parede. Com o <b>portal fechado</b> a redução sobe para <b>99,8%</b> (174 triângulos) e os batches caem de 80 para 12. Quando a porta abre, o portal abre e a sala volta a ser desenhada: o ganho é exatamente o que o portal controla.</div>
+
+<h3>3.2 Análise pelo Frame Debugger</h3>
+<p>As capturas do Frame Debugger foram tiradas do próprio editor, com o jogo rodando na cena OclusaoDemo, nas mesmas três configurações.</p>
+<img src="img/fd_recorte_1_sem_oclusao.png"><p class="cap">Frame Debugger – sem Occlusion Culling (16 eventos)</p><img src="img/fd_recorte_3_oclusao_portal_fechado.png"><p class="cap">Frame Debugger – Occlusion Culling com portal fechado (os mesmos 16 eventos). As capturas completas das três configurações estão em docs/otimizacao/img/framedebugger_*.png.</p><p><b>Processos de renderização executados pela câmera</b> (URP, Render Graph), em ordem: <code>DrawDepthNormalPrepass</code> (profundidade e normais, usados pelo SSAO) → <code>Clear (color)</code> → <code>SSAO</code> (4 eventos) → <code>DrawOpaqueObjects</code> (desenho dos objetos opacos) → <code>CopyColor</code> → <code>BlitFinalToBackBuffer</code> → <code>Copy Final Depth</code> → <code>DrawGizmos</code> (apenas no editor).</p>
+<div class="nota"><b>Limite desta evidência.</b> Nas três configurações o Frame Debugger listou os mesmos 16 eventos, com o desenho dos objetos agrupado em um único evento (<code>DrawOpaqueObjects</code>), e não consegui expandi-lo para contar os desenhos individuais. Por isso <b>o Frame Debugger aqui comprova os passes de renderização, mas não é a evidência numérica do efeito do Occlusion Culling e dos portais</b>. Essa evidência está nos contadores de Batches, Draw Calls e Triângulos (seção 3.1), que medem exatamente o que a câmera envia para desenhar.</div>
+
+<h3>3.3 Occlusion Area</h3>
+<p>Medi a cena OclusaoDemo com três situações de bake: sem Occlusion Area, com a área cobrindo a cena inteira e com uma área menor (só a sala da frente, onde está a câmera).</p>
+<table><tr><th>Bake</th><th>Triângulos (portal aberto)</th><th>Triângulos (portal fechado)</th><th>Dados do bake</th></tr>
+<tr><td>Sem Occlusion Area</td><td>41,646</td><td>174</td><td>20.021 bytes</td></tr>
+<tr><td>Área cobrindo a cena</td><td>41,646</td><td>174</td><td>20.014 bytes</td></tr>
+<tr><td>Área menor (só a sala da frente)</td><td>47,790</td><td>174</td><td>21.102 bytes</td></tr></table>
+<div class="nota"><b>Resultado honesto:</b> a Occlusion Area <b>não trouxe ganho mensurável</b> nestas cenas. Sem área, a Unity já calcula o bake para a cena toda; a área só delimita onde ele é calculado, e a cena é pequena. A área menor ficou levemente pior (47.790 contra 41.646 triângulos com o portal aberto) e o arquivo de bake não diminuiu. Ela está configurada e funcional, cobrindo todo o mapa, mas o benefício esperado (limitar bake em cenas grandes) só apareceria em cenários maiores.</div>
+
+<h3>3.4 Nas fases do jogo (Fase 1, 6 pontos de observação, com zumbis)</h3>
+<table><tr><th>Configuração (média dos 6 pontos)</th><th>Batches</th><th>Draw calls</th><th>Triângulos</th><th>Main thread (ms)</th></tr><tr><td>Sem Occlusion Culling</td><td>161</td><td>191</td><td>254,696</td><td>3.21</td></tr><tr><td>Occlusion Culling (bake)</td><td>157</td><td>186</td><td>235,418</td><td>3.39</td></tr><tr><td>+ Occlusion Area + Portais (fechados)</td><td>158</td><td>189</td><td>239,229</td><td>3.43</td></tr><tr><td>+ Occlusion Area + Portais (abertos)</td><td>157</td><td>188</td><td>235,746</td><td>3.36</td></tr></table>
+<table><tr><th>Ponto (batches / triângulos)</th><th>Sem oclusão</th><th>Occlusion Culling</th><th>+ Área + Portais</th></tr><tr><td>P0 início</td><td>230 / 287,148</td><td>230 / 286,396</td><td>230 / 286,772</td></tr><tr><td>P1 centro</td><td>250 / 443,981</td><td>250 / 443,229</td><td>250 / 443,229</td></tr><tr><td>P2 canto leste</td><td>108 / 260,006</td><td>99 / 227,831</td><td>100 / 232,802</td></tr><tr><td>P3 canto sul-leste</td><td>62 / 36,275</td><td>59 / 32,545</td><td>62 / 34,651</td></tr><tr><td>P4 junto à porta oeste</td><td>207 / 282,384</td><td>207 / 282,384</td><td>207 / 282,384</td></tr><tr><td>P5 junto à porta leste</td><td>111 / 218,382</td><td>98 / 140,128</td><td>100 / 155,537</td></tr></table>
+<p>Com portas fechadas (PC) e abertas (PO), câmera de frente para cada porta, nas fases do jogo (batches / triângulos):</p>
+<table><tr><th>Porta</th><th>Portal fechado</th><th>Portal aberto</th></tr><tr><td>Porta</td><td>87 / 151,970</td><td>90 / 152,258</td></tr><tr><td>Porta (1)</td><td>87 / 140,158</td><td>86 / 137,608</td></tr><tr><td>Porta (2)</td><td>41 / 6,815</td><td>41 / 6,815</td></tr><tr><td>Porta (3)</td><td>44 / 5,252</td><td>44 / 5,252</td></tr></table>
+<div class="nota"><b>Resultado honesto:</b> nas fases reais o ganho é pequeno. O Occlusion Culling reduziu em média 7,6% dos triângulos (254.696 → 235.419) e 2,5% dos batches; no ponto P5 chegou a 36% dos triângulos (218.382 → 140.128). A Área e os Portais <b>não mudaram os números</b>: as quatro portas do mapa estão em espaço aberto, sem paredes ao redor, então o portal fechado não esconde nada (87 contra 90 batches é variação normal). O FPS também não mudou de forma útil (cerca de 290 a 308 quadros por segundo em todas), porque o jogo é limitado pela CPU (main thread em torno de 3,3 ms), não pela GPU.</div>
+
+<h2>4. Considerações finais</h2>
+<h3>Técnicas implementadas</h3><p>Occlusion Culling com bake nas três fases, Occlusion Area cobrindo cada fase, Occlusion Portal em todas as portas com chave (abrem junto com a porta) e uma cena de demonstração (<code>OclusaoDemo</code>) com duas salas para mostrar o efeito de forma isolada.</p>
+<h3>Melhorias identificadas</h3><ul>
+<li>Na cena controlada: queda de 57% (Occlusion Culling) e de 99,8% (com o portal fechado) nos triângulos, e de 80 para 12 batches.</li>
+<li>Nas fases do jogo: queda média de 7,6% nos triângulos, com pico de 36% em um ponto. Portais e Área sem efeito mensurável.</li></ul>
+<h3>Como as técnicas influenciaram a renderização</h3><p>O Occlusion Culling impede que a câmera envie para desenhar o que está atrás de paredes opacas; o portal permite tratar um vão (a porta) como parede quando fechado e como abertura quando aberto, de forma dinâmica. O ganho aparece em Batches e Triângulos (menos objetos submetidos ao pipeline), e não em FPS, porque o jogo é limitado pela CPU.</p>
+<h3>Dificuldades</h3><ul>
+<li>A geometria das fases é um mercado aberto: quase não há ambientes fechados, então a oclusão e os portais têm pouco o que esconder. Por isso criei a cena de demonstração.</li>
+<li>O Frame Debugger do URP com Render Graph agrupa o desenho dos objetos em um único evento; não consegui usá-lo como evidência numérica.</li>
+<li>As capturas das janelas da Unity foram automatizadas (script de editor + captura de tela); o FPS exibido nelas é distorcido por isso e foi descartado como métrica.</li>
+<li>O primeiro teste de portais mostrou o portal sem efeito até eu corrigir o vão da parede na cena de demonstração (porta menor que a abertura).</li></ul>
+
+<h2>5. Como reproduzir</h2>
+<pre>Cena de demonstração:  Assets/Scenes/OclusaoDemo.unity  (Play; tecla E abre/fecha a porta)
+Criar/rebake demo:     Editor: OclusaoDemoSetup.Gerar
+Area + Portais + bake: Editor: OclusaoSetup.Aplicar   (Fases 1, 2 e 3)
+Medicoes das fases:    Unity -executeMethod MedicaoRun.Rodar -medir O0|O1|O2|O3|PC|PO
+Medicoes da demo:      Unity -executeMethod OclusaoDemoRun.Rodar -ocdemo &lt;nome&gt;
+Dados brutos:          docs/otimizacao/dados/*.json</pre>
+</body></html>

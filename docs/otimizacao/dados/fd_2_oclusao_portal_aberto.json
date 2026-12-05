@@ -1,0 +1,18 @@
+{ "config": "2_oclusao_portal_aberto", "eventos": [
+  { "i": 0, "nome": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera/ExecuteRenderGraph/(RP 0:0) DrawDepthNormalPrepass/RenderLoop.DrawSRPBatcher", "drawCalls": 1, "indices": 4, "instancias": 0 },
+  { "i": 1, "nome": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera/ExecuteRenderGraph", "drawCalls": 1, "indices": 4, "instancias": 0 },
+  { "i": 2, "nome": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera/ExecuteRenderGraph/SSAO", "drawCalls": 1, "indices": 4, "instancias": 0 },
+  { "i": 3, "nome": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera/ExecuteRenderGraph/SSAO", "drawCalls": 1, "indices": 4, "instancias": 0 },
+  { "i": 4, "nome": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera/ExecuteRenderGraph/SSAO", "drawCalls": 1, "indices": 4, "instancias": 0 },
+  { "i": 5, "nome": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera/ExecuteRenderGraph/SSAO", "drawCalls": 1, "indices": 4, "instancias": 0 },
+  { "i": 6, "nome": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera/ExecuteRenderGraph/(RP 1:0) DrawOpaqueObjects/RenderLoop.DrawSRPBatcher", "drawCalls": 1, "indices": 4, "instancias": 0 },
+  { "i": 7, "nome": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera/ExecuteRenderGraph/(RP 2:0) CopyColor/CopyColor", "drawCalls": 1, "indices": 4, "instancias": 0 },
+  { "i": 8, "nome": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera/ExecuteRenderGraph/(RP 4:0) BlitFinalToBackBuffer", "drawCalls": 1, "indices": 4, "instancias": 0 },
+  { "i": 9, "nome": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera/ExecuteRenderGraph/(RP 5:0) Copy Final Depth/CopyDepth", "drawCalls": 1, "indices": 4, "instancias": 0 },
+  { "i": 10, "nome": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera/ExecuteRenderGraph/DrawGizmos/DrawGizmos", "drawCalls": 1, "indices": 4, "instancias": 0 },
+  { "i": 11, "nome": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera/ExecuteRenderGraph/DrawGizmos/DrawGizmos", "drawCalls": 1, "indices": 4, "instancias": 0 },
+  { "i": 12, "nome": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera/ExecuteRenderGraph/DrawGizmos/DrawGizmos", "drawCalls": 1, "indices": 4, "instancias": 0 },
+  { "i": 13, "nome": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera/ExecuteRenderGraph/DrawGizmos/DrawGizmos", "drawCalls": 1, "indices": 4, "instancias": 0 },
+  { "i": 14, "nome": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera/ExecuteRenderGraph/DrawGizmos/DrawGizmos", "drawCalls": 1, "indices": 4, "instancias": 0 },
+  { "i": 15, "nome": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera/ExecuteRenderGraph/DrawGizmos/DrawGizmos", "drawCalls": 1, "indices": 4, "instancias": 0 }
+], "eventos_total": 16, "drawCalls_total": 16, "indices_total": 64 }
